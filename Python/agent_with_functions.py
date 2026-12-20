@@ -96,6 +96,8 @@ def main():
     project_endpoint = os.environ.get("PROJECT_ENDPOINT")
     agent_name = os.environ.get("AGENT_NAME", "it-support-agent")
     api_key = os.getenv("AZURE_API_KEY")
+    tenant_id = os.getenv("AZURE_TENANT_ID")
+
 
     if not project_endpoint:
         print("Error: PROJECT_ENDPOINT environment variable not set")
@@ -103,7 +105,7 @@ def main():
         return
 
     print("Connecting to Microsoft Foundry project...")
-    credential = InteractiveBrowserCredential(tenant_id="d6dce216-f9d1-4745-82e8-b656b01e5162")
+    credential = InteractiveBrowserCredential(tenant_id=tenant_id)
     project_client = AIProjectClient(
         credential=credential,
         endpoint=project_endpoint
